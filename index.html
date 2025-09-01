@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProTech Formation - Technologie & Innovation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      color: #111827;
+    }
+    header {
+      background: #1e3a8a;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 1.8rem; }
+    header p { margin: 5px 0 0; }
+
+    /* Slider */
+    .slider {
+      position: relative;
+      max-width: 100%;
+      overflow: hidden;
+    }
+ .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .slides img {
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .dots {
+      text-align: center;
+      margin: 10px 0;
+    }
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 5px;
+      background: #ccc;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .dot.active { background: #2563eb; }
+
+    /* Catalogue */
+    .catalogue {
+      padding: 40px 20px;
+      text-align: center;
+    }
+ .catalogue h2 { color: #1e3a8a; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .product {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+    }
+    .product img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .product h3 { margin: 10px 0; }
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+.btn:hover { background: #1e40af; }
+
+    /* Popup Mobile Money */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .popup-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+ .popup-content h3 { margin-top: 0; }
+    .operators {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+    .operators img {
+      width: 60px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .operators img:hover { transform: scale(1.1); }
+    .close {
+      margin-top: 15px;
+      cursor: pointer;
+      color: red;
+      font-weight: bold;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+ footer {
+      background: #1e3a8a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ProTech Formation</h1>
+    <p>Technologie • Innovation • Santé</p>
+  </header>
+
+  <!-- Slider -->
+  <div class="slider">
+    <div class="slides">
+      <img src="https://via.placeholder.com/1200x400/2563eb/ffffff?text=Promo+1" alt="Promo 1">
+      <img src="https://via.placeholder.com/1200x400/1e40af/ffffff?text=Promo+2" alt="Promo 2">
+      <img src="https://via.placeholder.com/1200x400/1e3a8a/ffffff?text=Promo+3" alt="Promo 3">
+</div>
+    <div class="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- Catalogue -->
+  <section class="catalogue">
+    <h2>Nos Produits</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://via.placeholder.com/300x200" alt="Produit 1">
+        <h3>Produit 1</h3>
+        <p>Prix : 25 000 FCFA</p>
+        <button class="btn commander" data-produit="Produit 1" data-prix="25000">Commander</button>
+ </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/300x200" alt="Produit 2">
+        <h3>Produit 2</h3>
+        <p>Prix : 45 000 FCFA</p>
+        <button class="btn commander" data-produit="Produit 2" data-prix="45000">Commander</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popup Mobile Money -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>Paiement Mobile Money</h3>
+      <p>Sélectionnez un opérateur :</p>
+      <div class="operators">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Moov_Africa_logo.svg" alt="Moov" data-operateur="Moov">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Orange_logo.svg" alt="Orange" data-operateur="Orange">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/MTN_Logo.svg" alt="MTN" data-operateur="MTN">
+        <img src="https://seeklogo.com/images/W/wave-app-logo-B388B6A034-seeklogo.com.png" alt="Wave" data-operateur="Wave">
+ </div>
+      <p class="close" id="closePopup">Fermer</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>📞 +225 0710528611 / 0546571230 | WhatsApp : 0717469324</p>
+    <p>📧 protechformation@gmail.com</p>
+    <p>&copy; 2025 ProTech Formation - Tous droits réservés</p>
+  </footer>
+
+  <script>
+    // === Slider ===
+    const slides = document.querySelector('.slides');
+    const dots = document.querySelectorAll('.dot');
+    let index = 0;
+
+    function showSlide(i) {
+      index = i;
+      slides.style.transform = translateX(${-index * 100}%);
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[index].classList.add('active');
+    }
+dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => showSlide(i));
+    });
+
+    setInterval(() => {
+      index = (index + 1) % dots.length;
+      showSlide(index);
+    }, 4000);
+
+    // === Popup Mobile Money ===
+    const popup = document.getElementById('popup');
+    const closePopup = document.getElementById('closePopup');
+    let produitChoisi = "";
+    let prixChoisi = "";
+
+    document.querySelectorAll('.commander').forEach(btn => {
+      btn.addEventListener('click', () => {
+        produitChoisi = btn.dataset.produit;
+        prixChoisi = btn.dataset.prix;
+        popup.style.display = "flex";
+      });
+    });
+
+    closePopup.addEventListener('click', () => {
+      popup.style.display = "none";
+    });
+ document.querySelectorAll('.operators img').forEach(img => {
+      img.addEventListener('click', () => {
+        const operateur = img.dataset.operateur;
+        const numeroWhatsapp = "2250717469324";
+        const message = Bonjour, je souhaite payer ma commande :\nProduit : ${produitChoisi}\nMontant : ${prixChoisi} FCFA\nOpérateur choisi : ${operateur};
+        window.open(https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(message)}, "_blank");
+      });
+    });
+  </script>
+</body>
+</html>
